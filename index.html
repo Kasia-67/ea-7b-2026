@@ -129,7 +129,7 @@ function micMsg(err){
 }
 function listen(){
   var R=SRC();if(!R||ui.listening)return;
-  stopRec();ui.heard=null;ui.merr=null;ui.listening=true;ui.gotStart=false;render();
+  ui.hid=true;stopRec();ui.heard=null;ui.merr=null;ui.listening=true;ui.gotStart=false;render();
   var key=ui.cur;
   function fail(m){if(key!==ui.cur)return;stopRec();ui.listening=false;ui.merr=m;render();}
   function go(){
@@ -170,7 +170,7 @@ function requeue(key){
 }
 function newSession(){ui.deck=null;next();}
 function next(){
-  stopRec();ui.cur=pick();ui.lastKey=ui.cur;ui.shown=false;ui.fb=null;ui.opts=null;ui.how=null;ui.heard=null;ui.merr=null;ui.listening=false;
+  stopRec();ui.cur=pick();ui.lastKey=ui.cur;ui.shown=false;ui.hid=false;ui.fb=null;ui.opts=null;ui.how=null;ui.heard=null;ui.merr=null;ui.listening=false;
   if(ui.cur&&ui.tab==="quiz"){
     var w=find(ui.cur),ix=ui.dir==="pl"?0:1,o=[w[ix]],all=distract(w,ix);
     while(o.length<4&&all.length){var j=Math.floor(Math.random()*all.length);o.push(all.splice(j,1)[0]);}
@@ -219,7 +219,7 @@ function cardBody(w){
   if(t==="cloze"&&!w[2])t="type";
   if(t==="flash"){
     var pl=ui.dir==="pl",mic=micOn();
-    var head='<div class="big">'+esc(pl?w[1]:w[0])+'</div>';
+    var head='<div class="big"'+(ui.hid?' style="visibility:hidden" aria-hidden="true"':'')+'>'+esc(pl?w[1]:w[0])+'</div>';
     if(!ui.shown){
       if(!mic)return head+'<div class="sub">'+(pl?'Jak to powiedzieć po angielsku?':'Czy znasz to słowo?')+'</div>'+(pl?'':pr(w[0]))+'<button class="btn pri" onclick="ui.shown=true;render()">Pokaż odpowiedź</button>'+micNote()+micToggle();
       var st=ui.listening?'<div class="fb ok">🎤 Słucham… mów teraz</div>':(ui.heard?'<div class="fb bad">Usłyszałem: „'+esc(ui.heard)+'”. Spróbuj jeszcze raz.</div>':(ui.merr?'<div class="fb bad">'+esc(ui.merr)+'</div>':''));
