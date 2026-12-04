@@ -94,8 +94,8 @@ function answer(en,ok){
   save();
 }
 function curLevel(){for(var i=0;i<LV.length;i++){if(!S.stars[i])return i;}return LV.length-1;}
-function pl(){var v=ui.plUser!==undefined?ui.plUser:curLevel();return unlocked(v)?v:curLevel();}
-function setPl(v){ui.plUser=parseInt(v,10);ui.src="all";ui.deck=null;next();}
+function pl(){var v=typeof S.pl==="number"?S.pl:curLevel();return v>=0&&v<LV.length&&unlocked(v)?v:curLevel();}
+function setPl(v){S.pl=parseInt(v,10);save();ui.src="all";ui.deck=null;next();}
 function poolWords(){var r=[];LV.forEach(function(l,i){if(unlocked(i))r=r.concat(BASE.slice(l[1],l[2]));});return r.concat(S.custom);}
 var REC=null;
 function SRC(){return window.SpeechRecognition||window.webkitSpeechRecognition||null;}
@@ -321,7 +321,7 @@ function chType(){var c=ui.ch,v=document.getElementById("ans").value;if(!norm(v)
 function chNext(){
   var c=ui.ch;c.i++;
   if(c.i>=c.total){c.done=true;var pass=c.score>=c.need,st=c.score>=c.total?3:c.score>=Math.ceil(0.9*c.total)?2:c.score>=c.need?1:0;
-    if(pass){if(!S.stars[c.lv]){S.xp+=50;c.gain+=50;}S.stars[c.lv]=Math.max(S.stars[c.lv]||0,st);cheer();}
+    if(pass){if(!S.stars[c.lv]){S.xp+=50;c.gain+=50;delete S.pl;}S.stars[c.lv]=Math.max(S.stars[c.lv]||0,st);cheer();}
     save();}
   else{c.fb=null;chOpts();}
   render();
