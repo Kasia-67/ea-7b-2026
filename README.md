@@ -1,4 +1,4 @@
-# Platforma do nauki angielskiego
+# Amazing English – platforma do nauki angielskiego
 
 Strony działają bez instalacji: wystarczy otworzyć plik w przeglądarce.
 
