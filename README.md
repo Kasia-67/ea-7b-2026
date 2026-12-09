@@ -1,0 +1,18 @@
+# Platforma do nauki angielskiego
+
+Strony działają bez instalacji: wystarczy otworzyć plik w przeglądarce.
+
+| Plik | Co to jest |
+|---|---|
+| `start.html` | Strona główna platformy |
+| `gramatyka.html` | Tematy gramatyczne według poziomów A1–C2 (zapamiętuje wybrany poziom) |
+| `present-continuous.html` | Pełny temat: zasady, tabele, częste błędy i quiz z 8 pytaniami |
+| `index.html` | Aplikacja „Słówka” – fiszki, powtórki i wymowa |
+| `assets/style.css` | Wspólny wygląd stron platformy (Słówka mają własny) |
+| `assets/gramatyka-dane.js` | Lista tematów gramatycznych – tu dopisuje się nowe tematy |
+
+## Jak dodać nowy temat gramatyczny
+
+1. Skopiuj `present-continuous.html` pod nową nazwą, np. `present-simple.html`, i zmień treść oraz pytania quizu.
+2. W `assets/gramatyka-dane.js` dopisz przy tym temacie `strona: "present-simple.html"`.
+   Kafelek na stronie Gramatyka zmieni się z „Wkrótce” w link.

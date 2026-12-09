@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gramatyka angielska według poziomów – [Nazwa platformy]</title>
+<meta name="description" content="Tematy gramatyki angielskiej od A1 do C2 z wyjaśnieniami po polsku.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<a class="skip" href="#tresc">Przejdź do treści</a>
+<header class="site-head">
+  <div class="wrap">
+    <a class="logo" href="start.html">[Nazwa platformy]</a>
+    <nav class="site-nav" aria-label="Główne menu">
+      <a href="start.html">Start</a>
+      <a href="gramatyka.html" aria-current="page">Gramatyka</a>
+      <a href="index.html">Słówka</a>
+    </nav>
+    <a class="btn pri" href="index.html">Ćwicz słówka</a>
+  </div>
+</header>
+
+<main id="tresc" class="wrap" style="padding-top:44px;padding-bottom:72px;display:flex;flex-direction:column;gap:28px">
+  <div style="display:flex;flex-direction:column;gap:10px">
+    <p class="crumbs"><a href="start.html">Start</a> › Gramatyka</p>
+    <h1 style="font-size:clamp(34px,5vw,48px);letter-spacing:-1px">Gramatyka angielska według poziomów</h1>
+    <p class="muted" style="font-size:18px;max-width:720px">Wybierz swój poziom. Każdy temat ma wyjaśnienie po polsku, tabelę budowy, typowe błędy Polaków i krótki quiz.</p>
+  </div>
+
+  <div class="toolbar">
+    <div class="levels" id="poziomy" role="tablist" aria-label="Poziom"></div>
+    <label class="search">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+      <span class="skip">Szukaj tematu</span>
+      <input type="search" id="szukaj" placeholder="Szukaj tematu, np. „would”" autocomplete="off">
+    </label>
+  </div>
+
+  <div class="two-col">
+    <div class="main" id="panel" role="tabpanel" aria-live="polite">
+      <div style="display:flex;align-items:baseline;gap:12px;flex-wrap:wrap">
+        <h2 id="tytul" style="font-size:28px"></h2>
+        <span id="liczba" class="muted"></span>
+      </div>
+      <p id="opis" style="color:var(--tx2)"></p>
+      <div class="grid" id="tematy"></div>
+    </div>
+    <aside>
+      <div class="card" style="background:var(--dark);color:#fff;border:0;display:flex;flex-direction:column;gap:10px">
+        <b style="font-size:18px">Ucz się też słówek</b>
+        <p style="color:var(--dark-tx);font-size:15px">Fiszki z powtórkami, uzupełnianie luk i ćwiczenie wymowy.</p>
+        <a class="btn" href="index.html" style="margin-top:4px">Otwórz Słówka</a>
+      </div>
+      <div class="card" style="display:flex;flex-direction:column;gap:8px">
+        <b>Najczęstsze problemy Polaków</b>
+        <a href="present-continuous.html#porownanie">Present Simple czy Continuous?</a>
+        <span style="color:var(--tx2)">Przedimki a / an / the</span>
+        <span style="color:var(--tx2)">Present Perfect vs Past Simple</span>
+        <span style="color:var(--tx2)">Szyk zdania w pytaniach</span>
+      </div>
+    </aside>
+  </div>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <span>© 2026 [Nazwa platformy]</span>
+    <nav aria-label="Stopka"><a href="start.html">Start</a><a href="index.html">Słówka</a></nav>
+  </div>
+</footer>
+
+<script src="assets/gramatyka-dane.js"></script>
+<script>
+(function () {
+  var DANE = window.GRAMATYKA;
+  var KLUCZ = "gramatyka_poziom";
+  var kody = DANE.map(function (p) { return p.kod; });
+
+  function startowy() {
+    var z_adresu = new URLSearchParams(location.search).get("poziom");
+    if (z_adresu && kody.indexOf(z_adresu.toUpperCase()) >= 0) return z_adresu.toUpperCase();
+    try {
+      var zapisany = localStorage.getItem(KLUCZ);
+      if (zapisany && kody.indexOf(zapisany) >= 0) return zapisany;
+    } catch (e) {}
+    return "A1";
+  }
+
+  var stan = { poziom: startowy(), fraza: "" };
+  var elPoziomy = document.getElementById("poziomy");
+  var elTematy = document.getElementById("tematy");
+  var elSzukaj = document.getElementById("szukaj");
+
+  function el(tag, cls, tekst) {
+    var e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (tekst != null) e.textContent = tekst;
+    return e;
+  }
+
+  function odmiana(n) {
+    if (n === 1) return "temat";
+    var d = n % 10, s = n % 100;
+    return d >= 2 && d <= 4 && (s < 12 || s > 14) ? "tematy" : "tematów";
+  }
+
+  function kafelek(t, kod) {
+    var k = el(t.strona ? "a" : "div", "card topic" + (t.strona ? " ready" : ""));
+    if (t.strona) k.href = t.strona;
+    if (kod) k.appendChild(el("span", "label", kod));
+    k.appendChild(el("h3", null, t.en));
+    k.appendChild(el("p", null, t.pl));
+    k.appendChild(t.strona ? el("span", "more", "Otwórz temat →") : el("span", "soon", "Wkrótce"));
+    return k;
+  }
+
+  function rysujPoziomy() {
+    elPoziomy.textContent = "";
+    DANE.forEach(function (p) {
+      var b = el("button");
+      b.type = "button";
+      b.setAttribute("role", "tab");
+      b.id = "tab-" + p.kod;
+      b.setAttribute("aria-controls", "panel");
+      var wybrany = !stan.fraza && p.kod === stan.poziom;
+      b.setAttribute("aria-selected", wybrany ? "true" : "false");
+      b.tabIndex = p.kod === stan.poziom ? 0 : -1;
+      b.appendChild(document.createTextNode(p.kod));
+      b.appendChild(el("span", null, p.nazwa));
+      b.addEventListener("click", function () { wybierz(p.kod, false); });
+      elPoziomy.appendChild(b);
+    });
+  }
+
+  function rysujTematy() {
+    elTematy.textContent = "";
+    var tytul = document.getElementById("tytul");
+    var opis = document.getElementById("opis");
+    var liczba = document.getElementById("liczba");
+    var lista = [];
+
+    if (stan.fraza) {
+      var f = stan.fraza.toLowerCase();
+      DANE.forEach(function (p) {
+        p.tematy.forEach(function (t) {
+          if ((t.en + " " + t.pl).toLowerCase().indexOf(f) >= 0) lista.push({ t: t, kod: p.kod });
+        });
+      });
+      tytul.textContent = "Wyniki wyszukiwania";
+      opis.textContent = "Szukasz: „" + stan.fraza + "” we wszystkich poziomach.";
+      document.getElementById("panel").removeAttribute("aria-labelledby");
+    } else {
+      var p = DANE[kody.indexOf(stan.poziom)];
+      p.tematy.forEach(function (t) { lista.push({ t: t, kod: null }); });
+      tytul.textContent = p.kod + " · " + p.nazwa;
+      opis.textContent = p.opis;
+      document.getElementById("panel").setAttribute("aria-labelledby", "tab-" + p.kod);
+    }
+
+    liczba.textContent = lista.length + " " + odmiana(lista.length);
+    if (!lista.length) {
+      elTematy.appendChild(el("p", "empty", "Nie znaleziono tematu. Spróbuj innego słowa."));
+      return;
+    }
+    lista.forEach(function (x) { elTematy.appendChild(kafelek(x.t, x.kod)); });
+  }
+
+  function wybierz(kod, fokus) {
+    stan.poziom = kod;
+    stan.fraza = "";
+    elSzukaj.value = "";
+    try { localStorage.setItem(KLUCZ, kod); } catch (e) {}
+    var url = new URL(location.href);
+    url.searchParams.set("poziom", kod);
+    history.replaceState(null, "", url);
+    rysujPoziomy();
+    rysujTematy();
+    if (fokus) document.getElementById("tab-" + kod).focus();
+  }
+
+  // Strzałki przełączają poziomy, jak w zwykłych zakładkach.
+  elPoziomy.addEventListener("keydown", function (e) {
+    var i = kody.indexOf(stan.poziom);
+    if (e.key === "ArrowRight") i = (i + 1) % kody.length;
+    else if (e.key === "ArrowLeft") i = (i - 1 + kody.length) % kody.length;
+    else if (e.key === "Home") i = 0;
+    else if (e.key === "End") i = kody.length - 1;
+    else return;
+    e.preventDefault();
+    wybierz(kody[i], true);
+  });
+
+  elSzukaj.addEventListener("input", function () {
+    stan.fraza = elSzukaj.value.trim();
+    rysujPoziomy();
+    rysujTematy();
+  });
+
+  rysujPoziomy();
+  rysujTematy();
+})();
+</script>
+</body>
+</html>
