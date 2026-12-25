@@ -4,10 +4,22 @@
    uruchomQuiz({ pytania: [...], prog: 6, dobrze: "tekst", slabo: "tekst" });
    Pytanie z wyborem:    { q: "She ______ .", o: ["work", "works"], ok: 1, w: "wyjaśnienie" }
    Pytanie z wpisywaniem: { q: "She ______ (work).", wpisz: ["works"], w: "wyjaśnienie" }
+   Kilka quizów na jednej stronie: dodaj pusty <div id="quiz-a2"></div>
+   i podaj gdzie: "quiz-a2" oraz nazwa: "Sprawdź się · A2".
    W „wpisz” podaj wszystkie poprawne wersje; pierwsza jest pokazywana jako wzór. */
 window.uruchomQuiz = function (cfg) {
   var P = cfg.pytania, i = 0, punkty = 0, bledy = [];
-  function id(n) { return document.getElementById(n); }
+  var box = cfg.gdzie ? document.getElementById(cfg.gdzie) : null;
+  if (box) {
+    box.className = "quiz";
+    box.innerHTML = '<div class="q-gora"><span class="label"></span><span class="muted" data-q="licznik"></span></div>' +
+      '<div class="progress" aria-hidden="true"><div data-q="pasek" style="width:0"></div></div>' +
+      '<p class="q" data-q="pytanie"></p><div class="opts" data-q="odpowiedzi"></div>' +
+      '<p class="fb" data-q="komentarz" hidden aria-live="polite"></p>' +
+      '<div><button type="button" class="btn pri" data-q="dalej" hidden>Dalej</button></div>';
+    box.querySelector(".label").textContent = cfg.nazwa || "Sprawdź się";
+  }
+  function id(n) { return box ? box.querySelector('[data-q="' + n + '"]') : document.getElementById(n); }
   var el = { licznik: id("licznik"), pasek: id("pasek"), pytanie: id("pytanie"),
     odp: id("odpowiedzi"), kom: id("komentarz"), dalej: id("dalej") };
 

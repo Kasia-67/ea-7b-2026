@@ -7,7 +7,7 @@ Strony działają bez instalacji: wystarczy otworzyć plik w przeglądarce.
 | `start.html` | Strona główna platformy |
 | `gramatyka.html` | Tematy gramatyczne według poziomów A1–C2 (zapamiętuje wybrany poziom) |
 | `present-continuous.html` | Pełny temat: zasady, tabele, częste błędy i quiz z 8 pytaniami |
-| `present-simple.html` | Pełny temat: zasady, końcówka -s, do / does, częste błędy i quiz |
+| `present-simple.html` | Wzór pełnego tematu: od budowy (A1) po zaawansowane użycia (C2), quiz na każdym poziomie i ściąga |
 | `simple-czy-continuous.html` | Ćwiczenie: 12 zdań, wybór i wpisywanie formy |
 | `index.html` | Aplikacja „Słówka” – fiszki, powtórki i wymowa |
 | `assets/style.css` | Wspólny wygląd stron platformy (Słówka mają własny) |

@@ -7,7 +7,7 @@ window.GRAMATYKA = [
     opis: "Podstawy: mówienie o sobie, codzienności i tym, co dzieje się teraz.",
     tematy: [
       { en: "Czasownik „to be”", pl: "am / is / are – przedstawianie się, opis ludzi i rzeczy." },
-      { en: "Present Simple", pl: "Nawyki, fakty, rutyna: I work, she works.", strona: "present-simple.html" },
+      { en: "Present Simple", pl: "Nawyki, fakty, rutyna. Cały temat: od budowy do użyć na C2.", strona: "present-simple.html" },
       { en: "Present Continuous", pl: "Czynności dziejące się teraz i plany: I am working.", strona: "present-continuous.html" },
       { en: "Present Simple czy Continuous?", pl: "Ćwiczenie: 12 zdań z wyborem i wpisywaniem.", strona: "simple-czy-continuous.html" },
       { en: "There is / there are", pl: "Mówienie, co gdzie się znajduje." },

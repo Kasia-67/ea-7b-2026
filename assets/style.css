@@ -140,6 +140,20 @@ table.t { width: 100%; min-width: 520px; border-collapse: separate; border-spaci
 .progress { height: 8px; background: var(--bd); border-radius: 999px; overflow: hidden; }
 .progress > div { height: 100%; background: var(--ac); border-radius: 999px; transition: width .3s; }
 
+/* Pełny temat: poziomy od A1 do C2 na jednej stronie */
+.quiz .q-gora { display: flex; justify-content: space-between; align-items: center; gap: 12px; font-size: 14px; }
+.sciezka { display: grid; gap: 10px; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); }
+.sciezka a { display: flex; gap: 12px; align-items: center; padding: 12px 14px; min-height: 64px; background: var(--card); border: 1px solid var(--bd2); border-radius: 14px; color: var(--tx); font-size: 15px; line-height: 1.35; }
+.sciezka a:hover { border-color: var(--ac); text-decoration: none; color: var(--tx); }
+.sciezka b { font-family: var(--head); font-size: 24px; color: var(--ac); flex: none; }
+.poziom { display: flex; flex-direction: column; gap: 8px; margin-top: 40px; padding-top: 32px; border-top: 2px solid var(--tx); scroll-margin-top: 8px; }
+.poziom h2 { font-size: clamp(28px, 4vw, 36px); }
+.poziom h2 span { color: var(--ac); margin-right: 6px; }
+.poziom p { color: var(--tx2); font-size: 17px; }
+.article section h3 { font-size: 23px; }
+.uwaga { background: var(--acbg); border-radius: 14px; padding: 14px 18px; }
+@media (min-width: 1000px) { .toc-stale { position: sticky; top: 16px; max-height: calc(100vh - 32px); overflow-y: auto; } }
+
 /* Stopka */
 .site-foot { border-top: 1px solid var(--bd); background: var(--card); }
 .site-foot .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; padding-top: 28px; padding-bottom: 28px; font-size: 14px; color: var(--mut); }
