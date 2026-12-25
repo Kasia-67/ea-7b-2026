@@ -10,6 +10,7 @@ Strony działają bez instalacji: wystarczy otworzyć plik w przeglądarce.
 | `index.html` | Aplikacja „Słówka” – fiszki, powtórki i wymowa |
 | `assets/style.css` | Wspólny wygląd stron platformy (Słówka mają własny) |
 | `assets/logo.svg`, `assets/logo-ciemne-tlo.svg`, `assets/favicon.svg` | Logo w nagłówku (jasne i ciemne tło) i ikona w karcie przeglądarki |
+| `assets/flaga-uk.svg`, `assets/flaga-us.svg` | Flagi w przełączniku wymowy (Słówka) |
 | `assets/gramatyka-dane.js` | Lista tematów gramatycznych – tu dopisuje się nowe tematy |
 
 ## Jak dodać nowy temat gramatyczny

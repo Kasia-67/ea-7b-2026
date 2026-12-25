@@ -42,6 +42,12 @@ h2{font-size:16px;margin:16px 0 4px}
 .sp{border:1px solid var(--bd);background:var(--card);border-radius:8px;padding:3px 9px;cursor:pointer;font-size:16px}
 .ipa{color:var(--mut);font-size:15px}
 .hd{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:12px}.hd h1{margin:0}
+.hd{flex-wrap:wrap}
+.acc{display:flex;gap:4px;padding:4px;background:var(--card);border:2px solid var(--ac);border-radius:14px}
+.acc button{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 12px;font:inherit;font-weight:700;border:0;border-radius:9px;background:none;color:var(--tx);cursor:pointer}
+.acc button:hover{background:var(--acbg)}.acc button[aria-pressed="true"]{background:#2348c9;color:#fff}
+.acc button:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
+.acc img{display:block;border-radius:2px;box-shadow:0 0 0 1px rgba(255,255,255,.7),0 0 0 2px rgba(0,0,0,.15)}
 .empty{color:var(--mut);padding:20px;text-align:center}
 .top{position:sticky;top:env(safe-area-inset-top,0px);z-index:10;background:var(--card);border-bottom:1px solid var(--bd)}
 .top>div{max-width:560px;margin:0 auto;padding:8px 16px;display:flex;justify-content:space-between;align-items:center;gap:12px}
@@ -56,7 +62,7 @@ h2{font-size:16px;margin:16px 0 4px}
   <a class="home" href="start.html">← Strona główna</a>
 </div></header>
 <div class="app">
-  <div class="hd"><h1>📚 Słówka angielskie</h1><button id="acc" class="btn" title="Akcent wymowy" onclick="togAcc()"></button></div>
+  <div class="hd"><h1>📚 Słówka angielskie</h1><div id="acc" class="acc" role="group" aria-label="Akcent wymowy"><button type="button" data-acc="en-GB" title="Wymowa brytyjska" onclick="setAcc('en-GB')"><img src="assets/flaga-uk.svg" alt="" width="30" height="16">UK</button><button type="button" data-acc="en-US" title="Wymowa amerykańska" onclick="setAcc('en-US')"><img src="assets/flaga-us.svg" alt="" width="30" height="16">US</button></div></div>
   <div id="stats" class="stats"></div>
   <div id="tabs" class="tabs"></div>
   <div id="main"></div>
@@ -191,7 +197,7 @@ function next(){
 function setTab(t){ui.deck=null;ui.tab=t;ui.ch=null;ui.lv=null;if(t==="bank"||t==="map"){render();}else next();}
 function setSrc(s){ui.src=s;ui.deck=null;next();}
 function setDir(d){ui.dir=d;ui.deck=null;next();}
-function renderStats(){var ab=document.getElementById("acc");if(ab)ab.textContent=(S.acc==="en-US"?"🇺🇸 US":"🇬🇧 UK");
+function renderStats(){document.querySelectorAll("#acc button").forEach(function(b){b.setAttribute("aria-pressed",b.getAttribute("data-acc")===(S.acc||"en-GB")?"true":"false");});
   var all=Object.keys(S.bank),m=all.filter(function(k){return S.bank[k].mastered}).length;
   document.getElementById("stats").innerHTML=
    '<div class="stat"><b>'+(all.length-m)+'</b><span>w moim banku</span></div>'+
@@ -345,7 +351,7 @@ function cheer(){
   }catch(e){}
   setTimeout(function(){say("Congratulations!");},650);
 }
-function togAcc(){S.acc=S.acc==="en-US"?"en-GB":"en-US";save();renderStats();}
+function setAcc(a){S.acc=a;save();renderStats();}
 document.addEventListener("keydown",function(e){if(e.key!=="Enter")return;var t=e.target&&e.target.tagName;if(t==="INPUT"||t==="BUTTON"||t==="A")return;var b=document.querySelector(".nx");if(b)b.click();});
 next();
 </script>
