@@ -207,3 +207,28 @@ table.t { width: 100%; min-width: 520px; border-collapse: separate; border-spaci
   .section { padding: 44px 0; }
   .quiz, .tip { padding: 20px; }
 }
+
+/* ===== Wzór lekcji: pasek poziomów i rozwijane „Więcej” ===== */
+/* Pasek poziomów: od razu widać, od którego do którego poziomu sięga temat. */
+.skala { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 6px; }
+.skala > a, .skala > span { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; min-height: 58px; padding: 6px 4px; border-radius: 12px; text-align: center; font-family: var(--head); font-size: 19px; font-weight: 700; line-height: 1.1; }
+.skala > a { background: var(--ac); color: #fff; }
+.skala > a:hover { background: var(--ac-h); color: #fff; text-decoration: none; }
+.skala > span { border: 1px dashed var(--bd2); color: var(--mut); font-weight: 500; }
+.skala small { font-family: var(--body); font-size: 12px; font-weight: 500; }
+.skala-pod { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; justify-content: space-between; font-size: 14px; color: var(--mut); }
+
+/* Rozwijane „Więcej”: szczegóły dla chętnych, schowane pod przyciskiem. */
+details.wiecej { border: 1px solid var(--bd2); border-radius: 14px; background: var(--card); }
+details.wiecej > summary { list-style: none; cursor: pointer; display: flex; align-items: center; gap: 10px; min-height: 48px; padding: 10px 16px; font-weight: 600; color: var(--ac); border-radius: 14px; }
+details.wiecej > summary::-webkit-details-marker { display: none; }
+details.wiecej > summary::before { content: "+"; flex: none; display: inline-flex; align-items: center; justify-content: center; width: 26px; height: 26px; border-radius: 999px; background: var(--acbg); font-weight: 700; }
+details.wiecej[open] > summary::before { content: "−"; }
+details.wiecej > summary:hover { background: var(--bg); }
+.wiecej-tresc { display: flex; flex-direction: column; gap: 12px; padding: 14px 18px 18px; border-top: 1px solid var(--bd); }
+.wiecej-tresc ul { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 8px; }
+.wiecej-tresc h4 { margin: 4px 0 0; font-size: 16px; }
+.przelacz-wiecej { min-height: 44px; padding: 0 16px; border-radius: 12px; border: 1px solid var(--bd2); background: var(--card); color: var(--tx); font: inherit; font-size: 15px; font-weight: 600; cursor: pointer; }
+.przelacz-wiecej:hover { border-color: var(--ac); }
+@media (max-width: 600px) { .skala > a, .skala > span { font-size: 16px; min-height: 50px; } .skala small { font-size: 11px; } }
+@media print { details.wiecej > summary { display: none; } details.wiecej { border: 0; } }

@@ -29,7 +29,8 @@ window.GRAMATYKA = [
       { en: "Stopniowanie przymiotników", pl: "bigger, the biggest, more interesting.", strona: "porownania.html#a2" },
       { en: "Present Perfect – wprowadzenie", pl: "ever / never, just / already / yet.", strona: "present-perfect.html#a2" },
       { en: "Must / have to / should", pl: "Obowiązek, konieczność i rada.", strona: "czasowniki-modalne.html#a2" },
-      { en: "Przysłówki częstotliwości", pl: "always, usually, never – i ich miejsce w zdaniu.", strona: "przyslowki.html#a2" }
+      { en: "Przysłówki częstotliwości", pl: "always, usually, never – i ich miejsce w zdaniu.", strona: "przyslowki.html#a2" },
+      { en: "Used to", pl: "Kiedyś tak było, teraz już nie: I used to play.", strona: "used-to-would.html#a2" }
     ]
   },
   {
@@ -43,7 +44,7 @@ window.GRAMATYKA = [
       { en: "1. i 2. okres warunkowy", pl: "If it rains… / If I had more time…", strona: "okresy-warunkowe.html#a2" },
       { en: "Strona bierna – podstawy", pl: "is made, was built, has been sold.", strona: "strona-bierna.html#a2" },
       { en: "Mowa zależna – podstawy", pl: "She said (that) she was tired.", strona: "mowa-zalezna.html#b1" },
-      { en: "Used to / would", pl: "Dawne nawyki i stany.", strona: "used-to-would.html#b1" },
+      { en: "Used to – stany, pytania, Past Simple", pl: "Dawne nawyki i stany, didn't use to, used to czy Past Simple.", strona: "used-to-would.html#b1" },
       { en: "Gerund czy bezokolicznik", pl: "enjoy doing vs decide to do.", strona: "gerund-bezokolicznik.html#a2" }
     ]
   },
@@ -57,7 +58,8 @@ window.GRAMATYKA = [
       { en: "Mowa zależna – pytania i polecenia", pl: "He asked if…, She told me to…", strona: "mowa-zalezna.html#b1" },
       { en: "Czasowniki modalne – dedukcja", pl: "must have, can't have, might have.", strona: "czasowniki-modalne.html#b2" },
       { en: "Wish / if only", pl: "Żal i życzenia dotyczące teraźniejszości i przeszłości.", strona: "wish-if-only.html#b1" },
-      { en: "Zdania względne", pl: "who / which / whose – defining i non-defining.", strona: "zdania-wzgledne.html#a2" }
+      { en: "Zdania względne", pl: "who / which / whose – defining i non-defining.", strona: "zdania-wzgledne.html#a2" },
+      { en: "Would i be / get used to", pl: "Wspomnienia z would, przyzwyczajenie: I'm used to getting up early.", strona: "used-to-would.html#b2" }
     ]
   },
   {
