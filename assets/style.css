@@ -42,6 +42,7 @@ p { margin: 0; }
 .site-head { background: var(--card); border-bottom: 1px solid var(--bd); }
 .site-head .wrap { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 32px; padding-top: 12px; padding-bottom: 12px; }
 .logo { font-family: var(--head); font-weight: 700; font-size: 20px; color: var(--tx); }
+.logo img { display: block; }
 .logo:hover { color: var(--tx); text-decoration: none; }
 .site-nav { display: flex; flex-wrap: wrap; gap: 0 22px; flex: 1; }
 .site-nav a { color: var(--tx); padding: 10px 0; font-size: 15px; }
