@@ -150,6 +150,19 @@ table.t { width: 100%; min-width: 520px; border-collapse: separate; border-spaci
 .progress { height: 8px; background: var(--bd); border-radius: 999px; overflow: hidden; }
 .progress > div { height: 100%; background: var(--ac); border-radius: 999px; transition: width .3s; }
 
+/* Teksty z lukami */
+.quiz form { display: flex; flex-direction: column; gap: 20px; }
+.luki-tekst { display: flex; flex-direction: column; gap: 16px; font-size: 18px; line-height: 2.4; }
+.luka input { max-width: 100%; min-height: 40px; padding: 2px 10px; border: 1px solid #8a8c95; border-radius: 10px; background: var(--card); color: var(--tx); font: inherit; font-size: 17px; line-height: 1.4; }
+.luka input.is-right { background: var(--okbg); border: 2px solid var(--okbd); }
+.luka input.is-wrong { background: var(--badbg); border: 2px solid var(--badbd); text-decoration: line-through; }
+.luka-czas { color: var(--mut); font-size: 15px; font-style: italic; }
+.luka-wzor { color: var(--ok); }
+.luki-rzad { display: flex; flex-wrap: wrap; gap: 12px; }
+.luki-lista { margin: 0; padding-left: 26px; display: flex; flex-direction: column; gap: 6px; font-size: 16px; }
+.luki-lista .zle { color: var(--bad); }
+.quiz [hidden] { display: none !important; }
+
 /* Pełny temat: poziomy od A1 do C2 na jednej stronie */
 .quiz .q-gora { display: flex; justify-content: space-between; align-items: center; gap: 12px; font-size: 14px; }
 .sciezka { display: grid; gap: 10px; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); }

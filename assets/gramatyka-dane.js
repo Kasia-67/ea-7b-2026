@@ -10,6 +10,7 @@ window.GRAMATYKA = [
       { en: "Present Simple", pl: "Nawyki, fakty, rutyna. Cały temat: od budowy do użyć na C2.", strona: "present-simple.html" },
       { en: "Present Continuous", pl: "Czynności dziejące się teraz i plany: I am working.", strona: "present-continuous.html" },
       { en: "Present Simple czy Continuous?", pl: "Ćwiczenie: 12 zdań z wyborem i wpisywaniem.", strona: "simple-czy-continuous.html" },
+      { en: "Teksty z lukami: czasy teraźniejsze", pl: "Cztery teksty od A1 do B2: Present Simple, Continuous i oba czasy razem.", strona: "teksty-z-lukami.html" },
       { en: "There is / there are", pl: "Mówienie, co gdzie się znajduje.", strona: "there-is.html#a1" },
       { en: "Can / can't", pl: "Umiejętności i pozwolenie.", strona: "can-could.html#a1" },
       { en: "Rzeczowniki policzalne i niepoliczalne", pl: "some / any, a lot of, much / many – wstęp.", strona: "rzeczowniki-ilosc.html#a1" },

@@ -9,12 +9,14 @@ Strony działają bez instalacji: wystarczy otworzyć plik w przeglądarce.
 | `present-simple.html` | Wzór pełnego tematu: od budowy (A1) po zaawansowane użycia (C2), quiz na każdym poziomie i ściąga |
 | `to-be.html`, `past-simple.html`, `strona-bierna.html`… (27 plików) | Pełne tematy w tym samym układzie: poziomy, quizy i ściąga |
 | `zadania-czasy-terazniejsze.html` | Zadania maturalne w formie: podobne znaczenie, przekształcenia, tłumaczenie |
+| `teksty-z-lukami.html` | Cztery teksty z lukami (A1–B2), wyjaśnienie każdej odpowiedzi |
 | `simple-czy-continuous.html` | Ćwiczenie: 12 zdań, wybór i wpisywanie formy |
 | `index.html` | Aplikacja „Słówka” – fiszki, powtórki i wymowa |
 | `assets/style.css` | Wspólny wygląd stron platformy (Słówka mają własny) |
 | `assets/logo.svg`, `assets/logo-ciemne-tlo.svg`, `assets/favicon.svg` | Logo w nagłówku (jasne i ciemne tło) i ikona w karcie przeglądarki |
 | `assets/flaga-uk.svg`, `assets/flaga-us.svg` | Flagi w przełączniku wymowy (Słówka) |
 | `assets/quiz.js` | Wspólny quiz: pytania z wyborem i z wpisywaniem |
+| `assets/luki.js` | Teksty z lukami: opis zapisu luk jest na początku pliku |
 | `assets/dzwiek.js` | Dzwonek po prawidłowej odpowiedzi (Słówka i quizy) |
 | `assets/gramatyka-dane.js` | Lista tematów gramatycznych – tu dopisuje się nowe tematy |
 
