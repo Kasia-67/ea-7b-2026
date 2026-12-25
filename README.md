@@ -11,6 +11,7 @@ Strony działają bez instalacji: wystarczy otworzyć plik w przeglądarce.
 | `zadania-czasy-terazniejsze.html` | Zadania maturalne w formie: podobne znaczenie, przekształcenia, tłumaczenie |
 | `teksty-z-lukami.html` | Cztery teksty z lukami (A1–B2), wyjaśnienie każdej odpowiedzi |
 | `simple-czy-continuous.html` | Ćwiczenie: 12 zdań, wybór i wpisywanie formy |
+| `bledy.html` | Najczęstsze błędy Polaków: karty błędów, fałszywi przyjaciele, wymowa i quiz |
 | `index.html` | Aplikacja „Słówka” – fiszki, powtórki i wymowa |
 | `assets/style.css` | Wspólny wygląd stron platformy (Słówka mają własny) |
 | `assets/logo.svg`, `assets/logo-ciemne-tlo.svg`, `assets/favicon.svg` | Logo w nagłówku (jasne i ciemne tło) i ikona w karcie przeglądarki |
