@@ -35,6 +35,7 @@ window.GRAMATYKA = [
     kod: "B1", nazwa: "Średni",
     opis: "Swobodniejsze opowiadanie, hipotezy i relacjonowanie.",
     tematy: [
+      { en: "Zadania: czasy teraźniejsze", pl: "Podobne znaczenie, przekształcenia i tłumaczenie fragmentów.", strona: "zadania-czasy-terazniejsze.html" },
       { en: "Present Perfect vs Past Simple", pl: "Kiedy „byłem” to have been, a kiedy was.", strona: "present-perfect.html#b1" },
       { en: "Present Perfect Continuous", pl: "I have been waiting for an hour.", strona: "present-perfect.html#b2" },
       { en: "Past Perfect", pl: "Co wydarzyło się wcześniej w przeszłości.", strona: "past-perfect.html#b1" },

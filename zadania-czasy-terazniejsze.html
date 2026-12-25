@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zadania: czasy teraźniejsze (B1–B2) – Amazing English</title>
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<meta name="description" content="Zadania z Present Simple i Present Continuous: podobne znaczenie, przekształcenia zdań i tłumaczenie fragmentów.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css?v=3">
+</head>
+<body>
+<a class="skip" href="#tresc">Przejdź do treści</a>
+<header class="site-head">
+  <div class="wrap">
+    <a class="logo" href="start.html"><img src="assets/logo.svg" alt="Amazing English" width="239" height="36"></a>
+    <nav class="site-nav" aria-label="Główne menu">
+      <a href="start.html">Start</a>
+      <a href="gramatyka.html" aria-current="page">Gramatyka</a>
+      <a href="index.html">Słówka</a>
+    </nav>
+    <a class="btn pri" href="index.html">Ćwicz słówka</a>
+  </div>
+</header>
+
+<main id="tresc" class="wrap two-col" style="padding-top:40px;padding-bottom:80px;gap:40px">
+  <article class="main article">
+    <div style="display:flex;flex-direction:column;gap:12px">
+      <p class="crumbs"><a href="start.html">Start</a> › <a href="gramatyka.html?poziom=B1">Gramatyka</a> › Zadania: czasy teraźniejsze</p>
+      <div style="display:flex;gap:8px;flex-wrap:wrap"><span class="chip dark">B1 → B2</span><span class="chip">20 zadań</span><span class="chip">3 rodzaje</span></div>
+      <h1>Zadania: czasy teraźniejsze</h1>
+      <p class="lead">Trudniejsze zadania z Present Simple i Present Continuous: dobierasz zdania o tym samym znaczeniu, przekształcasz je i tłumaczysz fragmenty.</p>
+    </div>
+
+    <div class="poziom" id="znaczenie"><h2><span>B1</span> To samo znaczenie</h2><p>Wybierz zdanie, które znaczy to samo co podane.</p></div>
+    <div id="quiz-znaczenie"></div>
+
+    <div class="poziom" id="przeksztalcenia"><h2><span>B2</span> Przekształcenia</h2><p>Uzupełnij drugie zdanie tak, aby znaczyło to samo. Użyj podanego słowa bez zmiany jego formy. Wpisz najwyżej pięć wyrazów.</p></div>
+    <div id="quiz-przeksztalcenia"></div>
+
+    <div class="poziom" id="tlumaczenie"><h2><span>B2</span> Tłumaczenie fragmentów</h2><p>Przetłumacz na angielski fragment w nawiasie. Wpisz tylko brakujące słowa.</p></div>
+    <div id="quiz-tlumaczenie"></div>
+  </article>
+
+  <aside class="toc-stale">
+    <nav class="card toc" aria-label="Spis treści">
+      <b style="display:block;margin-bottom:6px">Na tej stronie</b>
+      <a href="#znaczenie">To samo znaczenie</a>
+      <a href="#przeksztalcenia">Przekształcenia</a>
+      <a href="#tlumaczenie">Tłumaczenie fragmentów</a>
+    </nav>
+    <div class="card toc">
+      <b style="display:block;margin-bottom:6px">Powtórz przed zadaniami</b>
+      <a href="present-simple.html">Present Simple</a>
+      <a href="present-simple.html#statyczne">Czasowniki statyczne</a>
+      <a href="present-continuous.html">Present Continuous</a>
+      <a href="simple-czy-continuous.html">Ćwiczenie: Simple czy Continuous?</a>
+    </div>
+  </aside>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <span>© 2026 Amazing English</span>
+    <nav aria-label="Stopka"><a href="gramatyka.html">Gramatyka</a><a href="index.html">Słówka</a></nav>
+  </div>
+</footer>
+
+<script src="assets/dzwiek.js"></script>
+<script src="assets/quiz.js?v=2"></script>
+<script>
+uruchomQuiz({
+  gdzie: "quiz-znaczenie", nazwa: "To samo znaczenie", prog: 5,
+  dobrze: "Świetnie! To zadanie masz opanowane.",
+  slabo: "Zajrzyj do lekcji Present Simple i Present Continuous, poziom B1, i spróbuj ponownie.",
+  pytania: [
+    { q: "My brother seldom cooks.", o: ["He doesn't cook often.", "He cooks every day.", "He can't cook."], ok: 0,
+      w: "seldom = rzadko." },
+    { q: "Ola is moving to Gdańsk in June.", o: ["Ola moves house every June.", "The move is already arranged.", "Ola may move one day."], ok: 1,
+      w: "Present Continuous + termin = ustalony plan." },
+    { q: "My neighbour is forever borrowing our tools!", o: ["He is using our tools right now.", "He never gives them back.", "He does it often and it annoys me."], ok: 2,
+      w: "forever + Continuous = irytujący nawyk." },
+    { q: "Dad is thinking of selling the car.", o: ["He is considering it.", "He wants to keep the car.", "He believes selling cars is easy."], ok: 0,
+      w: "think of + -ing = rozważać." },
+    { q: "I'm living with my uncle this month.", o: ["My uncle's house is my permanent home.", "It's a temporary situation.", "I visit my uncle once a month."], ok: 1,
+      w: "this month + Continuous = tymczasowo." },
+    { q: "You can borrow my laptop as long as you're careful.", o: ["You can keep it for a long time.", "You are always careful.", "You can borrow it only if you're careful."], ok: 2,
+      w: "as long as = pod warunkiem, że." }
+  ]
+});
+uruchomQuiz({
+  gdzie: "quiz-przeksztalcenia", nazwa: "Przekształcenia", prog: 5,
+  dobrze: "Świetnie! To zadanie masz opanowane.",
+  slabo: "Zajrzyj do lekcji Present Simple i Present Continuous, poziom B1, i spróbuj ponownie.",
+  pytania: [
+    { q: "I eat fish about once a year.\nHARDLY\nI ______ fish.", wpisz: ["hardly ever eat"],
+      w: "hardly ever = prawie nigdy." },
+    { q: "She'd like to buy a flat, but she isn't sure yet.\nTHINKING\nShe ______ a flat.", wpisz: ["is thinking of buying", "'s thinking of buying", "is thinking about buying", "'s thinking about buying"],
+      w: "think of + -ing = rozważać." },
+    { q: "My brother often takes my charger. It's so annoying!\nALWAYS\nMy brother ______ my charger!", wpisz: ["is always taking", "'s always taking"],
+      w: "always + Continuous = irytacja." },
+    { q: "This bread has a lovely smell.\nSMELLS\nThis bread ______ .", wpisz: ["smells lovely"],
+      w: "Zapach to stan; po smells stoi przymiotnik." },
+    { q: "Our appointment with the dentist is on Friday.\nSEEING\nWe ______ on Friday.", wpisz: ["are seeing the dentist", "'re seeing the dentist", "are seeing our dentist", "'re seeing our dentist", "are seeing a dentist", "'re seeing a dentist"],
+      w: "see = mieć wizytę → Continuous." },
+    { q: "What's your opinion of this song?\nTHINK\nWhat ______ this song?", wpisz: ["do you think of", "do you think about"],
+      w: "Pytanie o opinię → Present Simple." }
+  ]
+});
+uruchomQuiz({
+  gdzie: "quiz-tlumaczenie", nazwa: "Tłumaczenie fragmentów", prog: 6,
+  dobrze: "Świetnie! To zadanie masz opanowane.",
+  slabo: "Zajrzyj do lekcji Present Simple i Present Continuous, poziom B1, i spróbuj ponownie.",
+  pytania: [
+    { q: "In autumn the nights ______ . (stają się coraz dłuższe)", wpisz: ["are getting longer and longer", "are becoming longer and longer"],
+      w: "Stopniowa zmiana → Present Continuous." },
+    { q: "I'll wait here ______ . (dopóki nie skończysz)", wpisz: ["until you finish", "till you finish", "until you're finished", "until you are finished", "till you're finished", "till you are finished", "until you've finished", "until you have finished", "till you've finished", "till you have finished"],
+      w: "Po until i till nie używamy will ani „not”." },
+    { q: "This soup ______ . (smakuje okropnie)", wpisz: ["tastes awful", "tastes terrible", "tastes horrible", "tastes disgusting"],
+      w: "Smak to stan; po tastes stoi przymiotnik." },
+    { q: "Why ______ the milk? (wąchasz)", wpisz: ["are you smelling"],
+      w: "wąchać to czynność → Continuous." },
+    { q: "My sister ______ happy today. (nie wydaje się)", wpisz: ["doesn't seem", "does not seem", "doesn't seem to be", "does not seem to be", "doesn't look", "does not look", "doesn't appear", "does not appear", "doesn't appear to be", "does not appear to be"],
+      w: "seem jest statyczny → Present Simple." },
+    { q: "We go swimming ______ . (dwa razy w tygodniu)", wpisz: ["twice a week", "two times a week"],
+      w: "once, twice, three times a week." },
+    { q: "______ on Saturday evening? (co robisz)", wpisz: ["what are you doing"],
+      w: "Pytanie o plany → Present Continuous." },
+    { q: "Water ______ at 0°C. (zamarza)", wpisz: ["freezes"],
+      w: "Prawo przyrody → Present Simple." }
+  ]
+});
+</script>
+</body>
+</html>

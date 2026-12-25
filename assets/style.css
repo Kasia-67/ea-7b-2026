@@ -122,7 +122,7 @@ table.t { width: 100%; min-width: 520px; border-collapse: separate; border-spaci
 
 /* Quiz */
 .quiz { border: 2px solid var(--ac); border-radius: 22px; padding: 28px; background: var(--card); display: flex; flex-direction: column; gap: 16px; }
-.quiz .q { font-family: var(--head); font-size: 26px; font-weight: 600; }
+.quiz .q { font-family: var(--head); font-size: 26px; font-weight: 600; white-space: pre-line; }
 .quiz .opts { display: flex; flex-wrap: wrap; gap: 10px; }
 .quiz .opts button { min-height: 48px; padding: 0 20px; border-radius: 12px; border: 1px solid var(--bd2); background: var(--card); font: inherit; font-size: 16px; color: var(--tx); cursor: pointer; }
 .quiz .opts button.is-right { background: var(--okbg); border: 2px solid var(--okbd); font-weight: 600; }

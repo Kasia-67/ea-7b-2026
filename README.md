@@ -8,6 +8,7 @@ Strony działają bez instalacji: wystarczy otworzyć plik w przeglądarce.
 | `gramatyka.html` | Tematy gramatyczne według poziomów A1–C2 (zapamiętuje wybrany poziom) |
 | `present-simple.html` | Wzór pełnego tematu: od budowy (A1) po zaawansowane użycia (C2), quiz na każdym poziomie i ściąga |
 | `to-be.html`, `past-simple.html`, `strona-bierna.html`… (27 plików) | Pełne tematy w tym samym układzie: poziomy, quizy i ściąga |
+| `zadania-czasy-terazniejsze.html` | Zadania maturalne w formie: podobne znaczenie, przekształcenia, tłumaczenie |
 | `simple-czy-continuous.html` | Ćwiczenie: 12 zdań, wybór i wpisywanie formy |
 | `index.html` | Aplikacja „Słówka” – fiszki, powtórki i wymowa |
 | `assets/style.css` | Wspólny wygląd stron platformy (Słówka mają własny) |
