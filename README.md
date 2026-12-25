@@ -7,15 +7,18 @@ Strony działają bez instalacji: wystarczy otworzyć plik w przeglądarce.
 | `start.html` | Strona główna platformy |
 | `gramatyka.html` | Tematy gramatyczne według poziomów A1–C2 (zapamiętuje wybrany poziom) |
 | `present-continuous.html` | Pełny temat: zasady, tabele, częste błędy i quiz z 8 pytaniami |
+| `present-simple.html` | Pełny temat: zasady, końcówka -s, do / does, częste błędy i quiz |
+| `simple-czy-continuous.html` | Ćwiczenie: 12 zdań, wybór i wpisywanie formy |
 | `index.html` | Aplikacja „Słówka” – fiszki, powtórki i wymowa |
 | `assets/style.css` | Wspólny wygląd stron platformy (Słówka mają własny) |
 | `assets/logo.svg`, `assets/logo-ciemne-tlo.svg`, `assets/favicon.svg` | Logo w nagłówku (jasne i ciemne tło) i ikona w karcie przeglądarki |
 | `assets/flaga-uk.svg`, `assets/flaga-us.svg` | Flagi w przełączniku wymowy (Słówka) |
+| `assets/quiz.js` | Wspólny quiz: pytania z wyborem i z wpisywaniem |
 | `assets/dzwiek.js` | Dzwonek po prawidłowej odpowiedzi (Słówka i quizy) |
 | `assets/gramatyka-dane.js` | Lista tematów gramatycznych – tu dopisuje się nowe tematy |
 
 ## Jak dodać nowy temat gramatyczny
 
-1. Skopiuj `present-continuous.html` pod nową nazwą, np. `present-simple.html`, i zmień treść oraz pytania quizu.
-2. W `assets/gramatyka-dane.js` dopisz przy tym temacie `strona: "present-simple.html"`.
+1. Skopiuj `present-simple.html` pod nową nazwą, np. `past-simple.html`, i zmień treść oraz pytania quizu.
+2. W `assets/gramatyka-dane.js` dopisz przy tym temacie `strona: "past-simple.html"`.
    Kafelek na stronie Gramatyka zmieni się z „Wkrótce” w link.

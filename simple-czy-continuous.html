@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Present Simple czy Continuous? Ćwiczenie (A1) – Amazing English</title>
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<meta name="description" content="Ćwiczenie po polsku: 12 zdań, w których wybierasz lub wpisujesz Present Simple albo Present Continuous.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<a class="skip" href="#tresc">Przejdź do treści</a>
+<header class="site-head">
+  <div class="wrap">
+    <a class="logo" href="start.html"><img src="assets/logo.svg" alt="Amazing English" width="239" height="36"></a>
+    <nav class="site-nav" aria-label="Główne menu">
+      <a href="start.html">Start</a>
+      <a href="gramatyka.html" aria-current="page">Gramatyka</a>
+      <a href="index.html">Słówka</a>
+    </nav>
+    <a class="btn pri" href="index.html">Ćwicz słówka</a>
+  </div>
+</header>
+
+<main id="tresc" class="wrap two-col" style="padding-top:40px;padding-bottom:80px;gap:40px">
+  <article class="main article">
+    <div style="display:flex;flex-direction:column;gap:12px">
+      <p class="crumbs"><a href="start.html">Start</a> › <a href="gramatyka.html?poziom=A1">Gramatyka</a> › A1</p>
+      <div style="display:flex;gap:8px;flex-wrap:wrap"><span class="chip dark">A1</span><span class="chip">ok. 10 min</span><span class="chip">12 zdań</span><span class="chip">wybór i wpisywanie</span></div>
+      <h1>Simple czy Continuous?</h1>
+      <p class="lead">Zdecyduj, czy zdanie mówi o tym, co dzieje się <b>zwykle</b>, czy o tym, co dzieje się <b>teraz</b>. W połowie zdań wpisujesz odpowiedź samodzielnie.</p>
+    </div>
+
+    <section id="sciaga">
+      <h2>Krótka ściąga</h2>
+      <div class="grid">
+        <div class="card" style="display:flex;flex-direction:column;gap:8px"><span class="label">Present Simple</span><b>Zwykle, zawsze, na stałe</b><span class="ex">She works. She doesn't work. Does she work?</span><span class="muted" style="font-size:14px">always, usually, every day, on Mondays</span></div>
+        <div class="card" style="display:flex;flex-direction:column;gap:8px"><span class="label">Present Continuous</span><b>Teraz, tymczasowo, ustalony plan</b><span class="ex">She is working. She isn't working. Is she working?</span><span class="muted" style="font-size:14px">now, at the moment, this week, Look!</span></div>
+      </div>
+      <p style="color:var(--tx2)">Czasowniki stanu zwykle nie mają formy -ing: <b>know, understand, like, love, want, need, believe</b>.</p>
+    </section>
+
+    <section id="sprawdz">
+      <h2>Ćwiczenie</h2>
+      <p style="color:var(--tx2)">Możesz pisać formy pełne i skrócone, np. „is not” albo „isn't”. Wielkość liter nie ma znaczenia.</p>
+      <div class="quiz" id="quiz">
+        <div style="display:flex;justify-content:space-between;gap:12px;align-items:center">
+          <span class="label">12 zdań</span>
+          <span class="muted" id="licznik" style="font-size:14px"></span>
+        </div>
+        <div class="progress" aria-hidden="true"><div id="pasek" style="width:0"></div></div>
+        <p class="q" id="pytanie"></p>
+        <div class="opts" id="odpowiedzi"></div>
+        <p class="fb" id="komentarz" hidden aria-live="polite"></p>
+        <div><button type="button" class="btn pri" id="dalej" hidden>Dalej</button></div>
+      </div>
+    </section>
+  </article>
+
+  <aside>
+    <nav class="card toc" aria-label="Spis treści">
+      <b style="display:block;margin-bottom:6px">W tym temacie</b>
+      <a href="#sciaga">Krótka ściąga</a>
+      <a href="#sprawdz">Ćwiczenie</a>
+    </nav>
+    <div class="card toc">
+      <b style="display:block;margin-bottom:6px">Zobacz też</b>
+      <a href="present-simple.html">Present Simple</a>
+      <a href="present-continuous.html">Present Continuous</a>
+      <a href="gramatyka.html?poziom=A1">Wszystkie tematy poziomu A1 →</a>
+    </div>
+  </aside>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <span>© 2026 Amazing English</span>
+    <nav aria-label="Stopka"><a href="gramatyka.html">Gramatyka</a><a href="index.html">Słówka</a></nav>
+  </div>
+</footer>
+
+<script src="assets/dzwiek.js"></script>
+<script src="assets/quiz.js"></script>
+<script>
+uruchomQuiz({
+  prog: 10,
+  dobrze: "Świetnie! Dobrze rozróżniasz oba czasy.",
+  slabo: "Zajrzyj do ściągi powyżej, zwróć uwagę na słowa-sygnały i spróbuj ponownie.",
+  pytania: [
+    { q: "My dad ______ coffee every morning.", o: ["is drinking", "drinks", "drink"], ok: 1,
+      w: "„every morning” = nawyk → Present Simple." },
+    { q: "Be quiet! The baby ______ (sleep).", wpisz: ["is sleeping", "'s sleeping"],
+      w: "Dziecko śpi właśnie teraz → Present Continuous." },
+    { q: "Cats ______ (not / like) water.", wpisz: ["don't like", "do not like"],
+      w: "Ogólna prawda i czasownik stanu → Present Simple." },
+    { q: "Where's Ola? She ______ a shower.", o: ["has", "have", "is having"], ok: 2,
+      w: "Ola robi to w tej chwili → Present Continuous." },
+    { q: "How often ______ (he / play) tennis?", wpisz: ["does he play"],
+      w: "„How often” pyta o nawyk → Present Simple z does." },
+    { q: "This week I ______ with my grandma, because my parents are away.", o: ["stay", "am staying", "stays"], ok: 1,
+      w: "Sytuacja tymczasowa → Present Continuous." },
+    { q: "My sister ______ (watch) the news every evening.", wpisz: ["watches"],
+      w: "„every evening” = nawyk; po -ch dodajemy -es." },
+    { q: "I ______ what you mean.", o: ["understand", "am understanding", "understanding"], ok: 0,
+      w: "„understand” to czasownik stanu → zwykle bez -ing." },
+    { q: "Look! Those boys ______ (run) across the road.", wpisz: ["are running"],
+      w: "„Look!” = dzieje się na naszych oczach; podwajamy n: running." },
+    { q: "The train to Kraków ______ at 6.15 every day.", o: ["leave", "is leaving", "leaves"], ok: 2,
+      w: "Rozkład jazdy → Present Simple." },
+    { q: "What ______ (you / do) at the moment?", wpisz: ["are you doing"],
+      w: "„at the moment” = teraz → Present Continuous." },
+    { q: "We ______ our cousins on Saturday. We have already bought the tickets.", o: ["are visiting", "visits", "visiting"], ok: 0,
+      w: "Ustalony plan na przyszłość → Present Continuous." }
+  ]
+});
+</script>
+</body>
+</html>
