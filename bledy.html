@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/style.css?v=5">
+<link rel="stylesheet" href="assets/style.css?v=6">
 </head>
 <body>
 <a class="skip" href="#tresc">Przejdź do treści</a>
@@ -19,7 +19,14 @@
     <nav class="site-nav" aria-label="Główne menu">
       <a href="gramatyka.html">Gramatyka</a>
       <a href="index.html">Słówka</a>
-      <a href="bledy.html" aria-current="page">Częste błędy</a>
+      <details class="rozwin">
+        <summary class="aktywna">Częste błędy</summary>
+        <div class="rozwin-lista">
+          <a href="bledy.html#falszywi">Fałszywi przyjaciele</a>
+          <a href="bledy.html#kalki">Kalki językowe</a>
+          <a href="bledy.html">Wszystkie częste błędy</a>
+        </div>
+      </details>
     </nav>
     <a class="btn pri" href="index.html">Ćwicz słówka</a>
   </div>
@@ -38,7 +45,7 @@
       <a href="#czasy">Czasy</a>
       <a href="#szyk">Szyk zdania i pytania</a>
       <a href="#przyimki">Przyimki</a>
-      <a href="#kalki">Tłumaczenie słowo w słowo</a>
+      <a href="#kalki">Kalki językowe</a>
       <a href="#rzeczowniki">Rzeczowniki i liczba</a>
       <a href="#falszywi">Fałszywi przyjaciele</a>
       <a href="#wymowa">Wymowa</a>
@@ -85,7 +92,7 @@
       <div class="card" style="display:flex;flex-direction:column;gap:6px"><span class="wrong">I'm going to home.</span><span class="right">I'm going home.</span><span class="muted" style="font-size:15px">home bez przyimka po czasownikach ruchu</span><a href="przyimki.html#a2" style="font-size:14px" aria-label="Lekcja do zdania: I&#x27;m going home.">Zobacz lekcję →</a></div>
     </div>
 
-    <div class="poziom" id="kalki"><h2>Tłumaczenie słowo w słowo</h2><p>Zdanie brzmi po polsku logicznie, ale Anglik powie to inaczej.</p></div>
+    <div class="poziom" id="kalki"><h2>Kalki językowe</h2><p>Kalka to tłumaczenie słowo w słowo. Po polsku brzmi logicznie, ale Anglik powie to inaczej.</p></div>
     <div class="grid">
       <div class="card" style="display:flex;flex-direction:column;gap:6px"><span class="wrong">I have fifteen years.</span><span class="right">I am fifteen.</span><span class="muted" style="font-size:15px">Wiek podajemy z „be”.</span><a href="to-be.html#a1" style="font-size:14px" aria-label="Lekcja do zdania: I am fifteen.">Zobacz lekcję →</a></div>
       <div class="card" style="display:flex;flex-direction:column;gap:6px"><span class="wrong">Let's make a photo!</span><span class="right">Let's take a photo!</span><span class="muted" style="font-size:15px">robić zdjęcie → take a photo</span></div>
@@ -155,7 +162,7 @@
       <a href="#czasy">Czasy</a>
       <a href="#szyk">Szyk zdania i pytania</a>
       <a href="#przyimki">Przyimki</a>
-      <a href="#kalki">Tłumaczenie słowo w słowo</a>
+      <a href="#kalki">Kalki językowe</a>
       <a href="#rzeczowniki">Rzeczowniki i liczba</a>
       <a href="#falszywi">Fałszywi przyjaciele</a>
       <a href="#wymowa">Wymowa</a>
@@ -227,5 +234,6 @@ document.querySelectorAll(".sluchaj").forEach(function (b) {
   });
 });
 </script>
+<script src="assets/menu.js"></script>
 </body>
 </html>

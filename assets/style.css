@@ -48,6 +48,20 @@ p { margin: 0; }
 .site-nav a { color: var(--tx); padding: 10px 0; font-size: 15px; }
 .site-nav a[aria-current="page"] { color: var(--ac); font-weight: 600; }
 
+/* Rozwijane menu */
+.rozwin { position: relative; font-size: 15px; }
+.rozwin summary { display: flex; align-items: center; gap: 7px; padding: 10px 0; cursor: pointer; list-style: none; }
+.rozwin summary:focus-visible { outline-offset: 0; border-radius: 6px; }
+.rozwin summary::-webkit-details-marker { display: none; }
+.rozwin summary::after { content: ""; width: 7px; height: 7px; margin-top: -4px; border: solid currentColor; border-width: 0 2px 2px 0; transform: rotate(45deg); }
+.rozwin[open] summary::after { margin-top: 4px; transform: rotate(225deg); }
+.rozwin summary:hover, .rozwin summary.aktywna { color: var(--ac); }
+.rozwin summary.aktywna { font-weight: 600; }
+.rozwin-lista { position: absolute; z-index: 20; top: 100%; left: -14px; min-width: 230px; padding: 8px; background: var(--card); border: 1px solid var(--bd2); border-radius: 14px; box-shadow: 0 12px 32px rgba(23, 24, 28, .14); }
+.site-nav .rozwin-lista a { display: flex; align-items: center; min-height: 44px; padding: 0 12px; border-radius: 9px; }
+.site-nav .rozwin-lista a:hover { background: var(--acbg); text-decoration: none; }
+.rozwin-lista a:last-child { border-top: 1px solid var(--bd); border-radius: 0 0 9px 9px; margin-top: 4px; }
+
 /* Przyciski */
 .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 22px; border-radius: 12px; font: inherit; font-weight: 600; font-size: 16px; cursor: pointer; border: 1px solid var(--bd2); background: var(--card); color: var(--tx); }
 .btn:hover { text-decoration: none; border-color: var(--ac); color: var(--tx); }
@@ -188,6 +202,7 @@ table.t { width: 100%; min-width: 520px; border-collapse: separate; border-spaci
   .site-head .wrap { gap: 0 20px; }
   .site-head .btn { display: none; }
   .site-nav { flex: 1 1 100%; gap: 0 20px; }
+  .rozwin-lista { left: auto; right: -10px; }
   .hero { padding: 40px 0; }
   .section { padding: 44px 0; }
   .quiz, .tip { padding: 20px; }

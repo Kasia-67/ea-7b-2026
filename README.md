@@ -18,6 +18,7 @@ Strony działają bez instalacji: wystarczy otworzyć plik w przeglądarce.
 | `assets/flaga-uk.svg`, `assets/flaga-us.svg` | Flagi w przełączniku wymowy (Słówka) |
 | `assets/quiz.js` | Wspólny quiz: pytania z wyborem i z wpisywaniem |
 | `assets/luki.js` | Teksty z lukami: opis zapisu luk jest na początku pliku |
+| `assets/menu.js` | Zamykanie rozwijanego menu „Częste błędy” |
 | `assets/dzwiek.js` | Dzwonek po prawidłowej odpowiedzi (Słówka i quizy) |
 | `assets/gramatyka-dane.js` | Lista tematów gramatycznych – tu dopisuje się nowe tematy |
 

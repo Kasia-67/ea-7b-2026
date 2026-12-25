@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/style.css?v=2">
+<link rel="stylesheet" href="assets/style.css?v=6">
 </head>
 <body>
 <a class="skip" href="#tresc">Przejdź do treści</a>
@@ -19,7 +19,14 @@
     <nav class="site-nav" aria-label="Główne menu">
       <a href="gramatyka.html" aria-current="page">Gramatyka</a>
       <a href="index.html">Słówka</a>
-      <a href="bledy.html">Częste błędy</a>
+      <details class="rozwin">
+        <summary>Częste błędy</summary>
+        <div class="rozwin-lista">
+          <a href="bledy.html#falszywi">Fałszywi przyjaciele</a>
+          <a href="bledy.html#kalki">Kalki językowe</a>
+          <a href="bledy.html">Wszystkie częste błędy</a>
+        </div>
+      </details>
     </nav>
     <a class="btn pri" href="index.html">Ćwicz słówka</a>
   </div>
@@ -261,5 +268,6 @@ uruchomQuiz({
   ]
 });
 </script>
+<script src="assets/menu.js"></script>
 </body>
 </html>
