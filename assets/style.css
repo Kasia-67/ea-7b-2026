@@ -90,17 +90,15 @@ p { margin: 0; }
 .hero > div { flex: 1 1 420px; display: flex; flex-direction: column; gap: 22px; }
 /* Zdjęcie London Eye po prawej, przykładowe ćwiczenie nachodzi na jego dolny róg */
 .londyn { background: #dfe6ec; background: linear-gradient(to bottom, var(--bg) 0, var(--bg) 55%, #dde5ec 100%); }
-.hero > .hero-foto { position: relative; display: block; }
-.hero-zdjecia { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; align-items: start; }
-.hero-zdjecia img { display: block; width: 100%; aspect-ratio: 3 / 4; height: auto; object-fit: cover; border-radius: 22px; box-shadow: 0 24px 60px rgba(23, 24, 28, .18); }
-.hero-zdjecia .z-ulica { margin-top: 44px; object-position: 50% 70%; }
-.hero-zdjecia .z-eye { object-position: 60% 60%; }
-.hero-foto .demo { position: relative; z-index: 1; margin: -84px 28px 0; padding: 20px; gap: 12px; box-shadow: 0 20px 50px rgba(23, 24, 28, .2); }
-@media (max-width: 900px) {
-  .hero-zdjecia { gap: 10px; }
-  .hero-zdjecia .z-ulica { margin-top: 28px; }
-  .hero-foto .demo { margin: -40px 14px 0; }
-}
+/* Kolaż zdjęć: duże London Eye, na nim mniejsze zdjęcie ulicy w ramce */
+.hero > .hero-foto { display: block; }
+.hero-zdjecia { position: relative; padding-bottom: 64px; }
+.hero-zdjecia img { display: block; height: auto; object-fit: cover; box-shadow: 0 24px 60px rgba(23, 24, 28, .2); }
+.hero-zdjecia .z-eye { width: 76%; margin-left: auto; aspect-ratio: 3 / 4; object-position: 60% 60%; border-radius: 24px; }
+.hero-zdjecia .z-ulica { position: absolute; left: 0; bottom: 0; width: 46%; aspect-ratio: 3 / 4; object-position: 50% 70%; border: 8px solid #fff; border-radius: 22px; transform: rotate(-4deg); }
+.demo-glowna { max-width: 460px; margin-top: 8px; padding: 22px; gap: 12px; }
+@media (prefers-reduced-motion: no-preference) { .hero-zdjecia .z-ulica { transition: transform .3s; } .hero-zdjecia:hover .z-ulica { transform: rotate(-2deg) scale(1.02); } }
+@media (max-width: 600px) { .hero-zdjecia { padding-bottom: 40px; } .hero-zdjecia .z-ulica { left: 10px; border-width: 5px; } }
 .hero h1 { font-size: clamp(40px, 6vw, 60px); letter-spacing: -1.5px; }
 .hero .lead { font-size: 19px; color: var(--tx2); max-width: 540px; }
 .actions { display: flex; flex-wrap: wrap; gap: 12px; }
