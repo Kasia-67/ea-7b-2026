@@ -72,6 +72,16 @@ p { margin: 0; }
 /* Strona główna */
 .hero { display: flex; flex-wrap: wrap; gap: 48px; align-items: center; padding: 72px 0 64px; }
 .hero > div { flex: 1 1 420px; display: flex; flex-direction: column; gap: 22px; }
+/* Zdjęcie Londynu w tle: u góry rozjaśnione pod tekstem, na dole w pełnych kolorach */
+.londyn { --pas: clamp(220px, 27vw, 460px); position: relative; isolation: isolate; overflow: hidden; background: #d3dee6; }
+.londyn::before { content: ""; position: absolute; z-index: -2; left: 0; right: 0; bottom: 0; aspect-ratio: 1920 / 1101; background: url(londyn.webp) center bottom / cover no-repeat; }
+.londyn::after { content: ""; position: absolute; z-index: -1; inset: 0; background: linear-gradient(to bottom, rgba(246, 245, 241, .94) 0, rgba(246, 245, 241, .92) calc(100% - var(--pas) - 70px), rgba(246, 245, 241, 0) calc(100% - var(--pas) + 50px)); }
+.londyn .hero { padding: 56px 0 var(--pas); }
+@media (max-width: 900px) {
+  .londyn::before { background-image: url(londyn-maly.webp); }
+  .londyn .hero { padding: 36px 0 56vw; }
+  .londyn::after { background: linear-gradient(to bottom, #f6f5f1 0, #f6f5f1 calc(100% - 57vw), rgba(246, 245, 241, 0) calc(100% - 42vw)); }
+}
 .hero h1 { font-size: clamp(40px, 6vw, 60px); letter-spacing: -1.5px; }
 .hero .lead { font-size: 19px; color: var(--tx2); max-width: 540px; }
 .actions { display: flex; flex-wrap: wrap; gap: 12px; }
