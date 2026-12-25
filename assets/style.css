@@ -1,5 +1,5 @@
 /* Wspólny wygląd stron platformy (strona główna, gramatyka, tematy).
-   Aplikacja Słówka (index.html) ma własne style i nie korzysta z tego pliku. */
+   Aplikacja Słówka (slowka.html) ma własne style i nie korzysta z tego pliku. */
 :root {
   --bg: #f6f5f1;
   --card: #ffffff;
