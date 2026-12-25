@@ -179,6 +179,7 @@
   </div>
 </footer>
 
+<script src="assets/glos.js?v=1"></script>
 <script src="assets/dzwiek.js"></script>
 <script src="assets/quiz.js?v=2"></script>
 <script>
@@ -226,6 +227,7 @@ document.querySelectorAll(".sluchaj").forEach(function (b) {
     try {
       var akcent = "en-GB";
       try { akcent = (JSON.parse(localStorage.getItem("slowka_v2")) || {}).acc || akcent; } catch (e) {}
+      if (window.mowPoAngielsku) { mowPoAngielsku(b.getAttribute("data-w"), akcent, 0.8); return; }
       var u = new SpeechSynthesisUtterance(b.getAttribute("data-w"));
       u.lang = akcent; u.rate = 0.8;
       var glos = speechSynthesis.getVoices().filter(function (x) { return x.lang.replace("_", "-") === akcent; })[0];
