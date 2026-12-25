@@ -221,7 +221,7 @@ function render(){
   if(ui.tab==="flash"||ui.tab==="quiz")h+='<div class="src"><button class="tab'+(ui.dir==="en"?' on':'')+'" onclick="setDir(\'en\')">EN → PL</button><button class="tab'+(ui.dir==="pl"?' on':'')+'" onclick="setDir(\'pl\')">PL → EN</button></div>';
   if(!ui.cur){
     if(ui.sess&&ui.sess.total>0){var nm=Object.keys(ui.sess.miss).length;
-      h+='<div class="card"><div class="big">🎉 Sesja zakończona</div><div>Przerobiłeś wszystkie słówka: '+ui.sess.total+'.</div><div class="sub">'+(nm?'Powtórek wymagało: '+nm+' (są w Twoim banku).':'Wszystko za pierwszym razem!')+'</div><button class="btn pri" onclick="newSession()">Nowa sesja</button></div>';}
+      h+='<div class="card"><div class="big">🎉 Sesja zakończona</div><div>Przerobiłeś wszystkie słówka: '+ui.sess.total+'.</div><div class="sub">'+(nm?'Powtórek wymagało: '+nm+' (są w Twoim banku).':'Wszystko za pierwszym razem!')+'</div><div class="row"><button class="btn pri" onclick="newSession()">Nowa sesja</button>'+(ui.src!=="all"?'':canUp(pl())?upBtn(pl(),'setPl('+(pl()+1)+')',false):pl()<LV.length-1?'<button class="btn" onclick="chFrom('+pl()+')">Zalicz wyzwanie i przejdź wyżej →</button>':'')+'</div></div>';}
     else h+='<div class="card"><div class="big">🎉</div><div>'+(ui.src==="bank"?'Nic do powtórki w banku na dziś.':'Brak słówek na tym poziomie.')+'</div><div class="sub">Wróć jutro albo przełącz na „Mój poziom”.</div></div>';
     m.innerHTML=h;return;
   }
@@ -298,11 +298,14 @@ function mapView(){
     h+='<div class="item" style="padding:14px"><div><b>'+(u?'':'🔒 ')+'Poziom '+(i+1)+' · '+l[0]+'</b><small>'+(l[2]-l[1])+' słówek · '+'★'.repeat(s)+'☆'.repeat(3-s)+'</small></div>'+(u?'<button class="btn pri" onclick="openLv('+i+')">'+(s?'Jeszcze raz':'Start')+'</button>':'')+'</div>';});
   return h+'</div>';
 }
-function openLv(i){ui.lv=i;render();}
+function openLv(i){ui.ch=null;ui.lv=i;render();window.scrollTo(0,0);}
+function canUp(i){return i<LV.length-1&&unlocked(i+1);}
+function upBtn(i,js,pri){return canUp(i)?'<button class="btn'+(pri?' pri':'')+'" onclick="'+js+'">Przejdź na wyższy poziom →</button>':'';}
+function chFrom(i){setTab("map");startCh(i);window.scrollTo(0,0);}
 function lvView(i){
   var h='<div class="card" style="min-height:0;text-align:left"><div class="big" style="font-size:22px">Poziom '+(i+1)+' · '+LV[i][0]+'</div><div class="sub">Poznaj słówka, potem zmierz się z wyzwaniem. Każde słówko sprawdzimy w obie strony (EN → PL i PL → EN), czyli '+(2*lvWords(i).length)+' pytań. Aby zaliczyć, potrzebujesz '+Math.ceil(0.8*2*lvWords(i).length)+' poprawnych (80%).</div>';
   lvWords(i).forEach(function(w){h+='<div><b>'+esc(w[0])+'</b> '+pr(w[0])+' – '+esc(w[1])+'</div>';});
-  return h+'<div class="row"><button class="btn" onclick="ui.lv=null;render()">Wróć</button><button class="btn pri" onclick="startCh('+i+')">Start wyzwania</button></div></div>';
+  return h+'<div class="row"><button class="btn" onclick="ui.lv=null;render()">Wróć</button><button class="btn pri" onclick="startCh('+i+')">Start wyzwania</button>'+upBtn(i,'openLv('+(i+1)+')',false)+'</div></div>';
 }
 function startCh(i){
   var base=lvWords(i).map(function(w){return w[0]});
@@ -322,7 +325,7 @@ function chOpts(){
 function chView(){
   var c=ui.ch;
   if(c.done){var pass=c.score>=c.need,st=c.score>=c.total?3:c.score>=Math.ceil(0.9*c.total)?2:c.score>=c.need?1:0;
-    return '<div class="card"><div class="big">'+(pass?'🎉 Zaliczone!':'Jeszcze nie tym razem')+'</div><div class="big" style="font-size:24px">'+c.score+' / '+c.total+'</div>'+(pass?'<div style="font-size:28px">'+'★'.repeat(st)+'☆'.repeat(3-st)+'</div><div class="sub">'+(c.lv<LV.length-1?'Odblokowano poziom '+(c.lv+2)+'!':'Ukończyłeś wszystkie poziomy!')+'</div>':'<div class="sub">Potrzeba '+c.need+' poprawnych z '+c.total+'. Błędne słówka czekają w Twoim banku. Spróbuj ponownie!</div>')+'<div class="sub">+'+c.gain+' XP</div><div class="row"><button class="btn" onclick="ui.ch=null;ui.lv=null;render()">Mapa</button><button class="btn pri" onclick="startCh('+c.lv+')">Jeszcze raz</button></div></div>';}
+    return '<div class="card"><div class="big">'+(pass?'🎉 Zaliczone!':'Jeszcze nie tym razem')+'</div><div class="big" style="font-size:24px">'+c.score+' / '+c.total+'</div>'+(pass?'<div style="font-size:28px">'+'★'.repeat(st)+'☆'.repeat(3-st)+'</div><div class="sub">'+(c.lv<LV.length-1?'Odblokowano poziom '+(c.lv+2)+'!':'Ukończyłeś wszystkie poziomy!')+'</div>':'<div class="sub">Potrzeba '+c.need+' poprawnych z '+c.total+'. Błędne słówka czekają w Twoim banku. Spróbuj ponownie!</div>')+'<div class="sub">+'+c.gain+' XP</div><div class="row"><button class="btn" onclick="ui.ch=null;ui.lv=null;render()">Mapa</button><button class="btn'+(pass&&canUp(c.lv)?'':' pri')+'" onclick="startCh('+c.lv+')">Jeszcze raz</button>'+upBtn(c.lv,'openLv('+(c.lv+1)+')',pass)+'</div></div>';}
   var q=c.qs[c.i],w=find(q.en);
   var h='<div class="sub" style="margin-bottom:6px">Poziom '+(c.lv+1)+' · '+(c.qs[c.i].kind==='qe'?'EN → PL':'PL → EN')+' · pytanie '+(c.i+1)+' z '+c.total+' · poprawne: '+c.score+'</div><div style="height:8px;background:var(--bd);border-radius:6px;margin-bottom:10px"><div style="height:8px;width:'+Math.round(c.i*100/c.total)+'%;background:var(--ac);border-radius:6px"></div></div><div class="card">';
   if(q.kind==="ty"){h+='<div class="sub">Jak to jest po angielsku?</div><div class="big">'+esc(w[1])+'</div>';
