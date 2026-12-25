@@ -232,3 +232,15 @@ details.wiecej > summary:hover { background: var(--bg); }
 .przelacz-wiecej:hover { border-color: var(--ac); }
 @media (max-width: 600px) { .skala > a, .skala > span { font-size: 16px; min-height: 50px; } .skala small { font-size: 11px; } }
 @media print { details.wiecej > summary { display: none; } details.wiecej { border: 0; } }
+
+/* ===== Czytanie na głos (assets/czytaj.js) ===== */
+.czytaj-btn { align-self: flex-start; display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 16px; border-radius: 12px; border: 1px solid var(--bd2); background: var(--card); color: var(--ac); font: inherit; font-size: 15px; font-weight: 600; cursor: pointer; }
+.czytaj-btn:hover { border-color: var(--ac); }
+.czytane { outline: 3px solid var(--warm); outline-offset: 4px; border-radius: 6px; background-color: rgba(240, 164, 92, .12); }
+.czytnik { position: fixed; left: 50%; bottom: 16px; transform: translateX(-50%); z-index: 50; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; max-width: calc(100% - 24px); padding: 10px 12px 10px 18px; border-radius: 16px; background: var(--dark); color: #fff; box-shadow: 0 10px 30px rgba(0, 0, 0, .3); font-size: 15px; }
+.czytnik[hidden] { display: none; }
+.czytnik-co { flex: 1 1 160px; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.czytnik button { min-height: 44px; padding: 0 16px; border-radius: 10px; border: 0; font: inherit; font-weight: 600; cursor: pointer; background: #fff; color: var(--tx); }
+.czytnik .czytnik-stop { background: transparent; color: #fff; border: 1px solid #5a5c66; }
+@media print { .czytaj-btn, .czytnik { display: none !important; } }
+@media (max-width: 600px) { .czytnik { left: 12px; right: 12px; transform: none; max-width: none; } .czytnik-co { flex-basis: 100%; } .czytnik button { flex: 1; } }

@@ -42,6 +42,28 @@
     speechSynthesis.speak(u);
   }
 
+  // Dla czytania treści (assets/czytaj.js): głos dla danego języka.
+  // jezyk "en" – angielski w wybranym akcencie, "pl" – polski.
+  window.glosDla = function (jezykKod, akcent) {
+    if (jezykKod === "en") return wybierz(akcent || "en-GB");
+    var lista = (glosy.length ? glosy : wczytaj()).filter(function (g) { return jezyk(g).indexOf(jezykKod) === 0; });
+    return najlepszy(lista) || null;
+  };
+  // Wywołuje fn, gdy lista głosów jest gotowa (najdłużej po 2,5 s).
+  window.gdyGlosyGotowe = function (fn) {
+    if (wczytaj().length) { fn(); return; }
+    var zrobione = false;
+    var start = function () {
+      if (zrobione) return;
+      zrobione = true;
+      try { speechSynthesis.removeEventListener("voiceschanged", start); } catch (e) {}
+      wczytaj();
+      fn();
+    };
+    speechSynthesis.addEventListener("voiceschanged", start);
+    setTimeout(start, 2500);
+  };
+
   window.mowPoAngielsku = function (tekst, akcent, tempo) {
     akcent = akcent || "en-GB";
     tempo = tempo || 0.85;
