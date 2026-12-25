@@ -82,6 +82,8 @@ p { margin: 0; }
 .section { padding: 64px 0; }
 .section h2 { font-size: clamp(28px, 4vw, 38px); letter-spacing: -.5px; }
 .dark-band { background: var(--dark); color: #fff; }
+.foto-ulica { display: block; width: 100%; aspect-ratio: 21 / 8; height: auto; object-fit: cover; object-position: 50% 64%; border-radius: 20px; }
+@media (max-width: 700px) { .foto-ulica { aspect-ratio: 4 / 3; object-position: 50% 68%; } }
 
 /* Strona główna */
 .hero { display: flex; flex-wrap: wrap; gap: 48px; align-items: center; padding: 72px 0 64px; }
