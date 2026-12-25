@@ -139,6 +139,7 @@
   </div>
 </footer>
 
+<script src="assets/dzwiek.js"></script>
 <script>
 (function () {
   // Każde pytanie: zdanie, odpowiedzi, numer poprawnej, wyjaśnienie.
@@ -190,7 +191,7 @@
 
   function odpowiedz(n) {
     var p = PYTANIA[i], dobrze = n === p.ok;
-    if (dobrze) punkty++;
+    if (dobrze) { punkty++; if (window.dzwiekDobrze) dzwiekDobrze(); }
     Array.prototype.forEach.call(el.odp.children, function (b, k) {
       b.disabled = true;
       if (k === p.ok) b.className = "is-right";
