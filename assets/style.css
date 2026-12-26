@@ -251,3 +251,20 @@ details.wiecej > summary:hover { background: var(--bg); }
 /* Szary przycisk „Przeglądaj gramatykę” na stronie głównej */
 .btn.btn-szary { background: #5a5c66; border-color: #5a5c66; color: #fff; }
 .btn.btn-szary:hover { background: #3f414a; border-color: #3f414a; color: #fff; }
+
+/* Karty-fiszki (assets/fiszki.js): kliknięcie odwraca kartę i pokazuje tłumaczenie */
+.card.fiszka { padding: 0; background: none; border: 0; cursor: pointer; perspective: 1200px; }
+.card.fiszka:focus-visible { outline: 3px solid var(--ac); outline-offset: 3px; border-radius: var(--radius); }
+.fiszka-srodek { display: grid; height: 100%; transition: transform .5s; transform-style: preserve-3d; }
+.fiszka-strona { grid-area: 1 / 1; display: flex; flex-direction: column; gap: 6px; padding: 20px; border-radius: var(--radius); background: var(--card); border: 1px solid var(--bd); backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+.fiszka-tyl { transform: rotateY(180deg); background: var(--acbg); border-color: var(--acbg); }
+.fiszka.obrocona .fiszka-srodek { transform: rotateY(180deg); }
+.fiszka-tlum { font-size: 17px; font-weight: 600; color: var(--tx); }
+.fiszka-wsk { margin-top: auto; padding-top: 6px; font-size: 13px; color: var(--ac); font-weight: 600; }
+.fiszka:hover .fiszka-przod { border-color: var(--ac); }
+@media (prefers-reduced-motion: reduce) {
+  .fiszka-srodek { transition: none; transform: none !important; }
+  .fiszka-tyl { transform: none; visibility: hidden; }
+  .fiszka.obrocona .fiszka-tyl { visibility: visible; }
+  .fiszka.obrocona .fiszka-przod { visibility: hidden; }
+}

@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/style.css?v=14">
+<link rel="stylesheet" href="assets/style.css?v=15">
 </head>
 <body>
 <a class="skip" href="#tresc">Przejdź do treści</a>
@@ -67,9 +67,9 @@
     <section>
       <h3>Kiedy go używamy</h3>
       <div class="grid">
-        <div class="card" style="display:flex;flex-direction:column;gap:6px"><b>Kim jestem</b><span class="muted" style="font-size:15px">Imię, zawód, narodowość</span><span class="ex">I'm Ola. She's a doctor. They're Polish.</span></div>
-        <div class="card" style="display:flex;flex-direction:column;gap:6px"><b>Jaki jestem</b><span class="muted" style="font-size:15px">Cechy, wiek, nastrój</span><span class="ex">He's twelve. We're tired.</span></div>
-        <div class="card" style="display:flex;flex-direction:column;gap:6px"><b>Gdzie jestem</b><span class="muted" style="font-size:15px">Miejsce</span><span class="ex">The keys are on the table.</span></div>
+        <div class="card" data-tlum="Jestem Ola. Ona jest lekarką. Są z Polski."><b>Kim jestem</b><span class="muted" style="font-size:15px">Imię, zawód, narodowość</span><span class="ex">I'm Ola. She's a doctor. They're Polish.</span></div>
+        <div class="card" data-tlum="On ma dwanaście lat. Jesteśmy zmęczeni / zmęczone."><b>Jaki jestem</b><span class="muted" style="font-size:15px">Cechy, wiek, nastrój</span><span class="ex">He's twelve. We're tired.</span></div>
+        <div class="card" data-tlum="Klucze są na stole."><b>Gdzie jestem</b><span class="muted" style="font-size:15px">Miejsce</span><span class="ex">The keys are on the table.</span></div>
       </div>
       <p class="uwaga"><b>Po polsku mówisz „mam 12 lat” i „jest mi zimno”.</b> Po angielsku używasz „be”: I <b>am</b> twelve. I <b>am</b> cold.</p>
     </section>
@@ -270,6 +270,7 @@ uruchomQuiz({
   ]
 });
 </script>
+<script src="assets/fiszki.js?v=1"></script>
 <script src="assets/glos.js?v=2"></script>
 <script src="assets/czytaj.js?v=1"></script>
 <script src="assets/menu.js?v=2"></script>
