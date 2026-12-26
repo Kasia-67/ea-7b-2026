@@ -247,3 +247,7 @@ details.wiecej > summary:hover { background: var(--bg); }
 .czytnik .czytnik-stop { background: transparent; color: #fff; border: 1px solid #5a5c66; }
 @media print { .czytaj-btn, .czytnik { display: none !important; } }
 @media (max-width: 600px) { .czytnik { left: 12px; right: 12px; transform: none; max-width: none; } .czytnik-co { flex-basis: 100%; } .czytnik button { flex: 1; } }
+
+/* Szary przycisk „Przeglądaj gramatykę” na stronie głównej */
+.btn.btn-szary { background: #5a5c66; border-color: #5a5c66; color: #fff; }
+.btn.btn-szary:hover { background: #3f414a; border-color: #3f414a; color: #fff; }
