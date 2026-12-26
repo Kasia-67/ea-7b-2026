@@ -22,6 +22,7 @@ Strony działają bez instalacji: wystarczy otworzyć plik w przeglądarce.
 | `assets/glos.js` | Wybór angielskiego (i polskiego) głosu do wymowy |
 | `assets/czytaj.js` | Czytanie lekcji na głos: polskie wyjaśnienia polskim głosem, przykłady angielskim |
 | `assets/wiecej.js` | Rozwijane „Więcej” w lekcjach i przycisk „Rozwiń wszystkie” |
+| `assets/fiszki.js` | Karty-fiszki: karta z atrybutem data-tlum po kliknięciu pokazuje polskie tłumaczenie |
 | `assets/menu.js` | Zamykanie rozwijanego menu „Częste błędy” |
 | `assets/dzwiek.js` | Dzwonek po prawidłowej odpowiedzi (Słówka i quizy) |
 | `assets/gramatyka-dane.js` | Lista tematów gramatycznych – tu dopisuje się nowe tematy |
