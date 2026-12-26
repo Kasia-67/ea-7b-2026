@@ -96,7 +96,7 @@ p { margin: 0; }
 .hero-zdjecia img { display: block; height: auto; object-fit: cover; box-shadow: 0 24px 60px rgba(23, 24, 28, .2); }
 .hero-zdjecia .z-eye { width: 76%; margin-left: auto; aspect-ratio: 3 / 4; object-position: 60% 60%; border-radius: 24px; }
 .hero-zdjecia .z-ulica { position: absolute; left: 0; bottom: 0; width: 46%; aspect-ratio: 3 / 4; object-position: 50% 70%; border: 8px solid #fff; border-radius: 22px; transform: rotate(-4deg); }
-.demo-glowna { max-width: 460px; margin-top: 8px; padding: 22px; gap: 12px; }
+.demo.demo-glowna { max-width: 460px; margin-top: 8px; margin-right: 8px; border: 2px solid var(--ac); box-shadow: 8px 8px 0 var(--ac); }
 @media (prefers-reduced-motion: no-preference) { .hero-zdjecia .z-ulica { transition: transform .3s; } .hero-zdjecia:hover .z-ulica { transform: rotate(-2deg) scale(1.02); } }
 @media (max-width: 600px) { .hero-zdjecia { padding-bottom: 40px; } .hero-zdjecia .z-ulica { left: 10px; border-width: 5px; } }
 .hero h1 { font-size: clamp(40px, 6vw, 60px); letter-spacing: -1.5px; }
