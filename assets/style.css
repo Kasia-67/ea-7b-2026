@@ -268,3 +268,11 @@ details.wiecej > summary:hover { background: var(--bg); }
   .fiszka.obrocona .fiszka-tyl { visibility: visible; }
   .fiszka.obrocona .fiszka-przod { visibility: hidden; }
 }
+/* Uwaga jako fiszka: przód wygląda jak zwykła uwaga, tył jak biała karta */
+.uwaga.fiszka { padding: 0; background: none; cursor: pointer; perspective: 1200px; }
+.uwaga.fiszka:focus-visible { outline: 3px solid var(--ac); outline-offset: 3px; border-radius: 14px; }
+.uwaga.fiszka .fiszka-strona { padding: 14px 18px; border-radius: 14px; }
+.uwaga.fiszka .fiszka-przod { display: block; background: var(--acbg); border-color: var(--acbg); }
+.uwaga.fiszka .fiszka-przod .fiszka-wsk { display: block; margin-top: 8px; padding-top: 0; }
+.uwaga.fiszka .fiszka-tyl { background: var(--card); border-color: var(--ac); }
+.uwaga.fiszka:hover .fiszka-przod { border-color: var(--ac); }
